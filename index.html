@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>17 Months of Us ❤️</title>
+    <meta name="theme-color" content="#190b10" />
+    <meta name="description" content="A little journey of us" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="17 Months" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="main.css" />
+  </head>
+
+  <body>
+    <main class="container">
+      <!-- Welcome Section -->
+      <section id="welcome">
+        <div class="small-title">A LITTLE JOURNEY OF US</div>
+
+        <h1>
+          17 شهر..
+          <br />
+          <span class="gold">و 17 حكاية ❤️</span>
+        </h1>
+
+        <p class="intro">
+          دول مش مجرد 17 شهر دي اهم ايام حياتي
+          <br />
+          علشان انت معايا يا صوفا ..
+        </p>
+
+        <button onclick="startJourney()">ابدأ رحلتنا ❤️</button>
+      </section>
+
+      <!-- Memories Section -->
+      <section id="journey" class="hidden">
+        <div class="small-title">OUR LITTLE MEMORIES</div>
+
+        <div class="progress" id="progress"></div>
+
+        <div class="envelope">✉️</div>
+
+        <h2 id="monthTitle"></h2>
+
+        <div id="letter" class="letter hidden">
+          <div class="memory-image">
+            <img id="memoryImage" src="images/photo_6_2026-12-23_20-09-02.jpg" alt="Our Memory" />
+          </div>
+
+          <div class="letter-date" id="letterDate"></div>
+
+          <h2 id="letterTitle"></h2>
+
+          <p id="letterText"></p>
+        </div>
+
+        <button id="openBtn" onclick="openLetter()">افتح الرسالة</button>
+
+        <button id="nextBtn" class="hidden" onclick="nextLetter()">الرسالة التالية ←</button>
+      </section>
+
+      <!-- Ending Section -->
+      <section id="ending" class="hidden">
+        <div class="small-title">OUR NEXT CHAPTER</div>
+
+        <h1>
+          ولسه
+          <span class="gold">الحكاية مكملة ❤️</span>
+        </h1>
+
+        <p class="intro">
+          17 شهر من الذكريات،
+          <br />
+          وأتمنى السنة الجديدة تحمل لينا
+          <br />
+          ذكريات أجمل وأيام أهدى.
+        </p>
+
+        <div class="envelope-wrapper" id="envelopeWrapper">
+          <div class="envelope">
+            <div class="envelope-back"></div>
+
+            <div class="letter-preview">
+              <span>رسالة من القلب ❤️</span>
+            </div>
+
+            <div class="envelope-front"></div>
+
+            <div class="envelope-flap"></div>
+
+            <div class="wax-seal">♥</div>
+          </div>
+        </div>
+
+        <p class="gold">كل سنه واحنا سوا </p>
+      </section>
+      <!-- Background Music -->
+
+      <audio id="backgroundMusic" loop preload="auto">
+        <source src="music/our-song.mp3" type="audio/mpeg" />
+      </audio>
+
+      <button id="musicBtn" class="music-control" onclick="toggleMusic()">♫ تشغيل الموسيقى</button>
+    </main>
+
+    <script src="main.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+            console.error("Service worker registration failed:", error);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
